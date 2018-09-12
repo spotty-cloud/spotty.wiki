@@ -1,2 +1,2 @@
-- [Home](wiki)
+- [Home](/)
 - Test

@@ -1,3 +1,5 @@
+# Spotty
+
 Spotty helps you to train deep learning models on [AWS Spot Instances](https://aws.amazon.com/ec2/spot/).
 
 You don't need to spend time on:

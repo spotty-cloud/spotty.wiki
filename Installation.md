@@ -4,4 +4,4 @@ Requirements:
 
 Use [pip](http://www.pip-installer.org/en/latest/) to install or upgrade Spotty:
 
-    $ pip install --upgrade spotty
+    $ pip install -U spotty

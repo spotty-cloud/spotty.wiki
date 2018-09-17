@@ -1,2 +1,4 @@
-- [Home](/)
-- Test
+- [Home](/apls777/spotty/wiki)
+    - [Installation](/apls777/spotty/wiki/Installation)
+    - [Configuration File](/apls777/spotty/wiki/Configuration-File)
+    - [Commands](/apls777/spotty/wiki/Spotty-Commands)

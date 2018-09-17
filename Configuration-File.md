@@ -1,5 +1,5 @@
-By default, Spotty is looking for `spotty.yaml` file in the root directory of the project.
-Here is a basic example of such file:
+By default, Spotty is looking for a `spotty.yaml` file in the root directory of the project. This file describes 
+parameters of a remote instance and an environment for the project. Here is a basic example of such file:
 
 ```yaml
 project:
@@ -9,7 +9,7 @@ instance:
   region: us-east-2
   instanceType: p2.xlarge
   volumes:
-    - snapshotName: MySnapshotName
+    - name: MyVolume
       directory: /workspace
       size: 10
   docker:
@@ -18,13 +18,16 @@ instance:
 
 ## Available Parameters
 
-__`project`__ section:
+Configuration file consists of 3 sections: `project`, `instance` and `scripts`.
+
+### __`project`__ section:
+
 - __`name`__ - the name of your project. It will be used to create S3 bucket and CloudFormation stack to run 
 an instance.
 - __`remoteDir`__ - directory where your project will be stored on the instance. It's usually a directory 
 on the attached volume (see "instance" section).
-- __`syncFilters`__ _(optional)_ - filters to skip some directories or files during synchronization. By default, all project files 
-will be synced with the instance. Example:
+- __`syncFilters`__ _(optional)_ - filters to skip some directories or files during synchronization. By default, all 
+project files will be synced with the instance. Example:
     ```yaml
     syncFilters:
       - exclude:
@@ -43,9 +46,12 @@ will be synced with the instance. Example:
     You can read more about filters 
     here: [Use of Exclude and Include Filter](https://docs.aws.amazon.com/cli/latest/reference/s3/index.html#use-of-exclude-and-include-filters). 
 
-__`instance`__ section:
-- __`region`__ - region where your are going to run the instance (you can use command `spotty spot-prices` to find the 
-cheapest region),
+### __`instance`__ section:
+
+- __`region`__ - AWS region where to run an instance (you can use command `spotty spot-prices` to find the 
+cheapest region).
+- __`availabilityZone`__ _(optional)_ - AWS availability zone where to run an instance. If zone is not specified, it 
+will be chosen automatically.
 - __`instanceType`__ - type of the instance to run. You can find more information about 
 types of GPU instances here: 
 [Recommended GPU Instances](https://docs.aws.amazon.com/dlami/latest/devguide/gpu.html).
@@ -57,23 +63,36 @@ On-Demand price for chosen instance type. Read more here:
 - __`rootVolumeSize`__ _(optional)_ - size of the root volume in GB. The root volume will be destroyed once 
 the instance is terminated. Use attached volumes to store the data you need to keep (see "volumes" parameter below).
 - __`volumes`__ _(optional)_ - the list of volumes to attach to the instance:
-    - __`name`__ _(optional)_ - name of the volume. When you're starting an instance, Spotty is looking for a volume 
-    with this name. If the volume is found, it will be attached to the instance, if not - Spotty will be looking for a 
-    snapshot with this name. If the snapshot is found, the volume will be restored from that snapshot, if not - new 
-    volume will be created. This parameter is required if deletionPolicy isn't set to "delete".
+    - __`name`__ _(optional)_ - name of the volume. This parameter is optional only if the `deletionPolicy` parameter 
+    is set to "delete".
+    
+        When you're starting an instance, Spotty is looking for a volume 
+        with this name. If the volume exists, it will be attached to the instance, if not - Spotty will be looking for a 
+        snapshot with this name. If the snapshot exists, the volume will be restored from the found snapshot. If neither 
+        snapshot, nor volume with this name exists, new empty volume will be created. 
+
     - __`directory`__ - directory where the volume will be mounted,
     - __`size`__ _(optional)_ - size of the volume in GB. Size of the volume cannot be less then the size of existing 
     snapshot, but can be increased.
-    - __`deletionPolicy`__ _(optional)_ - possible values include: "__create_snapshot__" _(value by default)_, 
-    "__update_snapshot__", "__retain__" and  "__delete__". By default, Spotty will create new snapshot every time you're 
-    stopping an instance, the old snapshot will be renamed. If this parameter is set to "__update_snapshot__", new 
-    snapshot will be created and the old one will be deleted. If the parameter is set to "__retain__", the volume will
-    not be deleted and snapshot will not be taken. If the parameter is set to  "__delete__" value, the volume will be 
-    deleted without creating a snapshot.
-    
+    - __`deletionPolicy`__ _(optional)_ - what to do with the volume once the instance is terminated using the 
+    `spotty stop` command. Possible values include: "__create_snapshot__" _(value by default)_, "__update_snapshot__", 
+    "__retain__" and  "__delete__".
+
+        For "__create_snapshot__" (by default), Spotty will create new snapshot every time you're stopping an instance, the old snapshot will be 
+        renamed. AWS uses incremental snapshots, so each new snapshot keeps only the data that was changed since the 
+        last snapshot made (see: 
+        [How Incremental Snapshots Work](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSSnapshots.html#how_snapshots_work)).
+
+        For "__update_snapshot__", new snapshot will be created and the old one will be deleted.
+        
+        For "__retain__", the volume will not be deleted and snapshot will not be 
+        taken.
+        
+        For  "__delete__", the volume will be deleted without creating a snapshot.
+
         __Note:__ Deletion policy works only for volumes that were created from scratch or from snapshots during the 
-        `spotty start` command. So if the volume existed before and was attached to the instance by its name, it will 
-        retain after the instance deletion anyway, even if you had a different value in the DeletionPolicy.
+        `spotty start` command. So if the volume already existed and was just attached to the instance, it will 
+        retain after the instance deletion, even if you had a different value in the DeletionPolicy.
 
 - __`docker`__ - Docker configuration:
     - __`image`__ _(optional)_ - the name of the Docker image that contains environment for your project. For example, 
@@ -106,7 +125,8 @@ the instance is terminated. Use attached volumes to store the data you need to k
     ```
     It will open ports 6006 for Jupyter Notebook and 8008 for TensorBoard. 
 
-__`scripts`__ section _(optional)_:
+### __`scripts`__ section _(optional)_:
+
 - This section contains customs scripts which can be run using `spotty run <SCRIPT_NAME>`
 command. The following example defines scripts `train`, `jupyter` and `tensorflow`:
                 

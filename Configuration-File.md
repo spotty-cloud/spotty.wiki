@@ -106,7 +106,7 @@ the instance is terminated. Use attached volumes to store the data you need to k
     ```
     It will open ports 6006 for Jupyter Notebook and 8008 for TensorBoard. 
 
-__`scripts`__ section _(optional)_:
+### __`scripts`__ section _(optional)_:
 - This section contains customs scripts which can be run using `spotty run <SCRIPT_NAME>`
 command. The following example defines scripts `train`, `jupyter` and `tensorflow`:
                 

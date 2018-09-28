@@ -1,4 +1,4 @@
-# Spotty
+<img src="https://github.com/apls777/spotty/blob/master/logo.png" width="370" height="120" />
 
 Spotty simplifies training of Deep Learning models on AWS:
 

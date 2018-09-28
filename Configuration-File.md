@@ -14,6 +14,7 @@ instance:
       size: 10
   docker:
     image: tensorflow/tensorflow:latest-gpu-py3
+  ports: [6006, 8888]
 ```
 
 ## Available Parameters

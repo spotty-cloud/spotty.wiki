@@ -5,6 +5,11 @@ parameters of a remote instance and an environment for the project. Here is a ba
 project:
   name: MyProjectName
   remoteDir: /workspace/project
+  syncFilters:
+    - exclude:
+      - .git/*
+      - .idea/*
+      - '*/__pycache__/*'
 instance:
   region: us-east-2
   instanceType: p2.xlarge

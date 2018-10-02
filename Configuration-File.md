@@ -106,15 +106,23 @@ the instance is terminated. Use attached volumes to store the data you need to k
     (`tensorflow/tensorflow:latest-gpu-py3`). It already contains NumPy, SciPy, scikit-learn, pandas, Jupyter Notebook and 
     TensorFlow itself. If you need to use your own image, you can specify the path to your Dockerfile in the 
     __`file`__ parameter (see below), or push your image to the [Docker Hub](https://hub.docker.com/) and use its name.
-    - __`file`__ _(optional)_ - relative path to your custom Dockerfile. For example, you could take TensorFlow image as a 
-    base one and add [AWS CLI](https://github.com/aws/aws-cli) there to be able to download your datasets from S3:
+    - __`file`__ _(optional)_ - relative path to your custom Dockerfile.
+        
+        __Note:__ make sure that the build context for the Dockerfile doesn't contain gigabytes of training data or 
+        some other heavy data. Otherwise, you would get an out-of-space error, because Docker copies the entire build
+        context to the Docker daemon during the build. Read more here: ["docker build" command](https://docs.docker.com/engine/reference/commandline/build/).
+
+        __Example:__ if you use TensorFlow and need to download your dataset from S3, you could install 
+        [AWS CLI](https://github.com/aws/aws-cli) on top of the original TensorFlow image. Just create the 
+        `Dockerfile` file in the `docker/` directory of your project:
         ```dockerfile
         FROM tensorflow/tensorflow:latest-gpu-py3
         
-        RUN pip install --upgrade \
-          pip \
-          awscli
+        RUN pip install --upgrade awscli
         ```
+
+        Then set the `file` parameter to the `docker/Dockerfile` value.
+
     - __`workingDir`__ _(optional)_ - working directory for your custom scripts (see "scripts" section below),
     - __`dataRoot`__ _(optional)_ - directory where Docker will store all downloaded and built images. You could cache 
     images on your attached volume to avoid downloading them from internet or building your custom image from scratch 

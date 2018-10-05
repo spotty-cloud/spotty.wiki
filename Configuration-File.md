@@ -109,7 +109,7 @@ the instance is terminated. Use attached volumes to store the data you need to k
     - __`file`__ _(optional)_ - relative path to your custom Dockerfile.
         
         __Note:__ make sure that the build context for the Dockerfile doesn't contain gigabytes of training data or 
-        some other heavy data (use the `.dockerignore` file or keep the `Dockerfile` in a separate directory). Otherwise, you would get an out-of-space error, because Docker copies the entire build
+        some other heavy data (keep the Dockerfile in a separate directory or use the `.dockerignore` file). Otherwise, you would get an out-of-space error, because Docker copies the entire build
         context to the Docker daemon during the build. Read more here: ["docker build" command](https://docs.docker.com/engine/reference/commandline/build/).
 
         __Example:__ if you use TensorFlow and need to download your dataset from S3, you could install 

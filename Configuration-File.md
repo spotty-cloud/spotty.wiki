@@ -58,6 +58,7 @@ project files will be synced with the instance. Example:
 cheapest region).
 - __`availabilityZone`__ _(optional)_ - AWS availability zone where to run an instance. If zone is not specified, it 
 will be chosen automatically.
+- __`subnetId`__ _(optional)_ - AWS subnet ID. If this parameter is set, the "availabilityZone" parameter should be set as well. If it's not specified, a default subnet will be used.
 - __`instanceType`__ - type of the instance to run. You can find more information about 
 types of GPU instances here: 
 [Recommended GPU Instances](https://docs.aws.amazon.com/dlami/latest/devguide/gpu.html).
@@ -138,6 +139,8 @@ the instance is terminated. Use attached volumes to store the data you need to k
     ports: [6006, 8888]
     ```
     It will open ports 6006 for Jupyter Notebook and 8008 for TensorBoard. 
+
+- __`localSshPort`__ _(optional)_ - if the local SSH port is specified, the commands `spotty ssh`, `spotty run` and `spotty sync` will do SSH connections to the instance using the IP address __127.0.0.1__ and the specified port. It can be useful in case when the instance doesn't have a public IP address and SSH access is provided through a tunnel to a local port.
 
 ### __`scripts`__ section _(optional)_:
 

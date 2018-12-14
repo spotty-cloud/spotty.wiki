@@ -62,6 +62,7 @@ will be chosen automatically.
 - __`instanceType`__ - type of the instance to run. You can find more information about 
 types of GPU instances here: 
 [Recommended GPU Instances](https://docs.aws.amazon.com/dlami/latest/devguide/gpu.html).
+- __`onDemandInstance`__ _(optional)_ - run On-demand instance instead of a Spot instance. Available values: "true", "false" (default value is "false").
 - __`amiName`__ _(optional)_ - name of the AMI with NVIDIA Docker (default value is "SpottyAMI"). Use 
 `spotty create-ami` command to create it. This AMI will be used to run your application inside the Docker container.
 - __`maxPrice`__ _(optional)_ - the maximum price per hour that you are willing to pay for a Spot Instance. By default, it's 

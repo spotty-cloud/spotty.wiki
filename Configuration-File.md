@@ -158,7 +158,7 @@ command. The following example defines scripts `train`, `jupyter` and `tensorflo
         PYTHONPATH=/workspace/project
         python /workspace/project/model/train.py --num-layers 3
       jupyter: |
-        /run_jupyter.sh --allow-root
+        jupyter notebook --allow-root --notebook-dir=/workspace/project
       tensorboard: |
         tensorboard --logdir /workspace/outputs
     ```

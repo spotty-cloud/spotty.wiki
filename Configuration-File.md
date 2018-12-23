@@ -127,13 +127,17 @@ the instance is terminated. Use attached volumes to store the data you need to k
 
     - __`workingDir`__ _(optional)_ - working directory for your custom scripts (see "scripts" section below),
     - __`dataRoot`__ _(optional)_ - directory where Docker will store all downloaded and built images. You could cache 
-    images on your attached volume to avoid downloading them from internet or building your custom image from scratch 
+    images on your attached volume to avoid downloading them from the internet or building your custom image from scratch 
     every time when you start an instance.
     - __`commands`__ _(optional)_ - commands which should be performed once your container is started. For example, you 
     could download your datasets from S3 bucket to the project directory (see "project" section):
         ```yaml
         commands: |
           aws s3 sync s3://my-bucket/datasets/my-dataset /workspace/project/data
+        ```
+    - __`runtimeParameters`__ _(optional)_ - a list of parameters for the container runtime. For example:
+        ```yaml
+        runtimeParameters: ['--privileged', '--shm-size', '2G']
         ```
 - __`ports`__ _(optional)_ - list of ports to open. For example:
     ```yaml

@@ -135,7 +135,7 @@ the instance is terminated. Use attached volumes to store the data you need to k
         commands: |
           aws s3 sync s3://my-bucket/datasets/my-dataset /workspace/project/data
         ```
-    - __`runtimeParameters`__ _(optional)_ - a list of parameters for the container runtime. For example:
+    - __`runtimeParameters`__ _(optional)_ - a list of additional parameters for the container runtime. For example:
         ```yaml
         runtimeParameters: ['--privileged', '--shm-size', '2G']
         ```

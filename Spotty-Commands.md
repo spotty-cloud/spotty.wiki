@@ -1,3 +1,6 @@
+| (!) This documentation is now outdated. The latest one is available [here](https://apls777.github.io/spotty/). |
+| --- |
+
 Available commands:
 
   - `$ spotty start`

@@ -1,3 +1,6 @@
+| (!) This documentation is now outdated. The latest one is available [here](https://apls777.github.io/spotty/). |
+| --- |
+
 By default, Spotty is looking for a `spotty.yaml` file in the root directory of the project. This file describes 
 parameters of a remote instance and an environment for the project. Here is a basic example of such file:
 

@@ -1,4 +1,4 @@
-| This documentation is now outdated. The latest one is available [here](https://apls777.github.io/spotty/). |
+| (!) This documentation is now outdated. The latest one is available [here](https://apls777.github.io/spotty/). |
 | --- |
 
 <img src="https://github.com/apls777/spotty/blob/master/logo.png" width="370" height="120" />
